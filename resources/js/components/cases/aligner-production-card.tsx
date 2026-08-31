@@ -188,12 +188,7 @@ export default function AlignerProductionCard({
                 {minimalBoardColumn && (
                     <CardHeader className="mb-2 min-h-18 gap-2 rounded-xl border border-border/60 bg-muted px-4 py-3 shadow-sm dark:bg-muted/70">
                         <CardTitle className="flex items-start justify-between gap-3">
-                            <span
-                                className="notranslate leading-tight"
-                                translate="no"
-                            >
-                                {title}
-                            </span>
+                            <span className="leading-tight">{title}</span>
                             <Badge
                                 variant="secondary"
                                 aria-label={`${etapas.length} ${etapas.length === 1 ? 'item' : 'itens'} neste quadro`}
@@ -220,7 +215,7 @@ export default function AlignerProductionCard({
                 <Card
                     className={
                         minimalBoardColumn
-                            ? 'min-h-0 w-full flex-1 [scrollbar-gutter:stable] gap-2 overflow-x-hidden overflow-y-auto border-0 bg-muted py-3 shadow-none dark:bg-muted/70'
+                            ? 'min-h-0 w-full flex-1 gap-2 overflow-x-hidden overflow-y-auto border-0 bg-muted py-3 shadow-none dark:bg-muted/70'
                             : column
                               ? `w-[24rem] shrink-0 self-start overflow-hidden border-slate-200 bg-slate-100/80 shadow-sm sm:w-[26rem] dark:border-slate-800 dark:bg-slate-900/65 ${displayMode === 'deadline' ? deadlineColumnClassName(columnKey) : ''}`
                               : undefined
@@ -236,12 +231,7 @@ export default function AlignerProductionCard({
                         }
                     >
                         <CardTitle className="flex items-start justify-between gap-3">
-                            <span
-                                className="notranslate leading-tight"
-                                translate="no"
-                            >
-                                {title}
-                            </span>
+                            <span className="leading-tight">{title}</span>
                             <Badge
                                 variant="secondary"
                                 aria-label={`${etapas.length} ${etapas.length === 1 ? 'item' : 'itens'} neste quadro`}
@@ -267,7 +257,7 @@ export default function AlignerProductionCard({
                     <CardContent
                         className={
                             minimalBoardColumn
-                                ? 'bg-transparent pr-7 pb-3 pl-3'
+                                ? 'bg-transparent px-3 pb-3'
                                 : column
                                   ? 'bg-slate-100/65 dark:bg-slate-900/45'
                                   : undefined
@@ -281,7 +271,7 @@ export default function AlignerProductionCard({
                             <ol
                                 className={
                                     column
-                                        ? 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4'
+                                        ? 'grid gap-4'
                                         : 'grid gap-4 md:grid-cols-2 xl:grid-cols-3'
                                 }
                             >
@@ -646,14 +636,9 @@ function StatusBadge({
                 : Clock3;
 
     return (
-        <Badge
-            variant="outline"
-            className={`${presentation.badgeClassName ?? ''} max-w-[10.5rem]`}
-        >
+        <Badge variant="outline" className={presentation.badgeClassName}>
             <Icon />
-            <span className="truncate">
-                {statusLabel(production.status, deadline)}
-            </span>
+            {statusLabel(production.status, deadline)}
         </Badge>
     );
 }
@@ -799,10 +784,10 @@ function CompactDeadlineStageItem({
         <li>
             <button
                 type="button"
-                className={`w-full max-w-full overflow-hidden rounded-lg border-l-4 p-3 text-left shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${presentation.cardClassName}`}
+                className={`w-full rounded-lg border-l-4 p-3 text-left shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${presentation.cardClassName}`}
                 onClick={onDetails}
             >
-                <span className="flex min-w-0 items-start justify-between gap-3">
+                <span className="flex items-start justify-between gap-3">
                     <span className="flex min-w-0 items-start gap-2">
                         <span
                             className="flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-white dark:bg-slate-200 dark:text-slate-900"
@@ -854,10 +839,10 @@ function CompactLineStageItem({
         <li>
             <button
                 type="button"
-                className={`w-full max-w-full overflow-hidden rounded-lg border-l-4 p-3 text-left shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${presentation.cardClassName}`}
+                className={`w-full rounded-lg border-l-4 p-3 text-left shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${presentation.cardClassName}`}
                 onClick={onDetails}
             >
-                <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3">
                     <span className="flex min-w-0 items-start gap-2">
                         <span
                             className="flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-white dark:bg-slate-200 dark:text-slate-900"
@@ -909,9 +894,9 @@ function RiskBadge({ risk }: { risk: DeadlineRisk }) {
     }[risk.level];
 
     return (
-        <Badge variant="outline" className={`${className} max-w-[10.5rem]`}>
+        <Badge variant="outline" className={className}>
             <Icon />
-            <span className="truncate">{risk.label}</span>
+            {risk.label}
         </Badge>
     );
 }

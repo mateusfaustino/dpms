@@ -87,8 +87,7 @@ class GetProductionDashboardService
             $clinicId = $dentist?->getClinicaId();
             $history = $movementsByAligner[$id] ?? [];
             $current = $this->currentMovement($history);
-            $dataSaida = $stage->getDataSaida();
-            $completed = $dataSaida !== null || ($history !== [] && $current === null);
+            $completed = $history !== [] && $current === null;
             $record = [
                 'stage' => $stage,
                 'case' => $case,
@@ -96,9 +95,9 @@ class GetProductionDashboardService
                 'dentist' => $dentist,
                 'clinic' => $clinicId === null ? null : ($clinics[$clinicId] ?? null),
                 'history' => $history,
-                'current' => $completed ? null : $current,
+                'current' => $current,
                 'completed' => $completed,
-                'completed_at' => $dataSaida ?? $this->lastCompletion($history),
+                'completed_at' => $this->lastCompletion($history),
                 'deadline_status' => $this->deadlineStatus($stage, $completed, $now),
             ];
 

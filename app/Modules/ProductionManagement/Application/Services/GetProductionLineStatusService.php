@@ -51,29 +51,24 @@ class GetProductionLineStatusService
 
             $history = $movimentosByAlignerStage[$id] ?? [];
             $current = $this->currentMovement($history);
-            $dataSaida = $etapaAlinhador->getDataSaida();
-            $completed = $dataSaida !== null || ($history !== [] && $current === null);
-            $completedAt = $completed ? ($dataSaida ?? $this->lastCompletion($history)) : null;
+            $completed = $history !== [] && $current === null;
+            $completedAt = $completed ? $this->lastCompletion($history) : null;
             $visitedStageIds = array_map(
                 static fn (EtapaProducaoAlinhador $movement): string => $movement->getEtapaProducaoId(),
                 $history,
             );
-            $next = $completed
-                ? null
-                : (
-                    $current === null
-                    ? $this->firstActiveStage($productionStages)
-                    : $this->nextActiveStage(
-                        $productionStages,
-                        $current->getEtapaProducaoId(),
-                        $visitedStageIds,
-                    )
+            $next = $current === null
+                ? ($completed ? null : $this->firstActiveStage($productionStages))
+                : $this->nextActiveStage(
+                    $productionStages,
+                    $current->getEtapaProducaoId(),
+                    $visitedStageIds,
                 );
 
             $result[$id] = [
                 'status' => $this->status($etapaAlinhador, $current, $completed, $now),
                 'completed_at' => $completedAt?->format(DATE_ATOM),
-                'current_stage' => $completed || $current === null
+                'current_stage' => $current === null
                     ? null
                     : $this->productionStageData($productionStagesById[$current->getEtapaProducaoId()] ?? null),
                 'next_stage' => $this->productionStageData($next),

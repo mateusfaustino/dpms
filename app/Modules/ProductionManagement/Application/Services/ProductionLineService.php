@@ -27,7 +27,7 @@ class ProductionLineService
     {
         $this->transactions->run(function () use ($etapaAlinhadorId, $iniciadoEm): void {
             $etapaAlinhador = $this->availableAlignerStageForUpdate($etapaAlinhadorId);
-            
+
             if ($etapaAlinhador->getDataSaida() !== null) {
                 throw ValidationException::withMessages([
                     'iniciado_em' => ['Esta etapa de alinhadores já foi finalizada.'],

@@ -10,8 +10,8 @@
 
 | Serviço | Descrição | Porta externa (host) |
 |---------|-----------|----------------------|
-| `app`   | PHP 8.3 FPM + Node.js 22 + Composer | 8001 (Laravel), 5175 (Vite) |
-| `db`    | MySQL 8.0 | 3307 |
+| `app`   | PHP 8.3 FPM + Node.js 22 + Composer | 8001 (Laravel), 5174 (Vite) |
+| `db`    | MySQL 8.0 | 3308 |
 | `redis` | Redis (cache / fila) | — |
 
 > As portas externas podem ser alteradas via variáveis de ambiente no `.env`
@@ -51,7 +51,7 @@ DB_PASSWORD=dpms
 
 > **Importante:** `DB_HOST=db` e `DB_PORT=3306` são os valores **internos do Docker**
 > (nome do serviço e porta do container). **Não altere** para `localhost` ou para a
-> porta externa (3307).
+> porta externa (3308).
 
 Confirme também as configurações do Redis:
 
@@ -130,7 +130,7 @@ docker compose -f docker-compose.local.yml exec app sh -c "php artisan serve --h
 ### 10. Acessar a aplicação
 
 - **Aplicação:** [http://localhost:8001](http://localhost:8001)
-- **Vite HMR:** automático via [http://localhost:5175](http://localhost:5175)
+- **Vite HMR:** automático via [http://localhost:5174](http://localhost:5174)
 
 ---
 
@@ -159,7 +159,7 @@ Use qualquer cliente (DBeaver, MySQL Workbench, TablePlus etc.) com:
 | Parâmetro | Valor |
 |-----------|-------|
 | Host | `localhost` |
-| Porta | `3307` |
+| Porta | `3308` |
 | Usuário | `dpms` |
 | Senha | `dpms` |
 | Banco | `dpms` |
@@ -188,8 +188,8 @@ Então altere a porta externa no `.env`:
 
 ```env
 APP_FORWARD_PORT=8002
-VITE_FORWARD_PORT=5176
-DB_FORWARD_PORT=3310
+VITE_FORWARD_PORT=5175
+DB_FORWARD_PORT=3309
 ```
 
 ### Docker Desktop não conecta (pipe error)

@@ -41,7 +41,7 @@ class ProductionLineTest extends TestCase
                 ->has('columns.3.items', 0));
     }
 
-    public function test_aligner_stage_with_exit_date_is_completed_even_without_production_history(): void
+    public function test_aligner_stage_without_production_history_is_not_started_even_with_exit_date(): void
     {
         [, $alignerStageId] = $this->seedProductionScenario();
         $this->getConnection()
@@ -53,15 +53,9 @@ class ProductionLineTest extends TestCase
             ->get(route('admin.production.line'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->has('columns.0.items', 0)
-                ->has('columns.3.items', 0)
-                ->where("productionLine.{$alignerStageId}.status", 'completed')
-                ->where("productionLine.{$alignerStageId}.completed_at", '2026-06-24T00:00:00-03:00')
-                ->where("productionLine.{$alignerStageId}.current_stage", null)
-                ->where("productionLine.{$alignerStageId}.next_stage", null)
-                ->where("productionLine.{$alignerStageId}.can_start", false)
-                ->where("productionLine.{$alignerStageId}.can_advance", false)
-                ->where("productionLine.{$alignerStageId}.can_complete", false));
+                ->has('columns.0.items', 1)
+                ->where('columns.0.items.0.stage.id', $alignerStageId)
+                ->where("productionLine.{$alignerStageId}.status", 'due_soon'));
     }
 
     public function test_latest_open_movement_defines_current_production_stage(): void
@@ -210,7 +204,8 @@ class ProductionLineTest extends TestCase
                 ->has('columns.0.items', 0)
                 ->has('columns.1.items', 0)
                 ->has('columns.2.items', 0)
-                ->has('columns.3.items', 0)
+                ->has('columns.3.items', 1)
+                ->where('columns.3.items.0.stage.id', $alignerStageId)
                 ->where("productionLine.{$alignerStageId}.status", 'completed'));
     }
 
@@ -288,7 +283,7 @@ class ProductionLineTest extends TestCase
 
         $this->assertDatabaseHas('etapa_alinhadores_pares', [
             'id' => $alignerStageId,
-            'prazo_saida' => '2026-07-02 00:00:00',
+            'prazo_saida' => '2026-07-02',
         ]);
         $this->assertDatabaseHas('etapa_producao_alinhadores', [
             'id_etapa_alinhador' => $alignerStageId,
